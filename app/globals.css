@@ -1,26 +1,189 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   Tokens: copied from the reference :root. light-dark() follows
+   prefers-color-scheme through color-scheme: light dark.
+   ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+  --bg: light-dark(#fffdfa, #0d1a1a);
+  --ink: light-dark(#10302f, #eef4f2);
+  --soft: light-dark(#4a6362, #a9bdbb);
+  --line: light-dark(#e6d9cf, #243534);
+  --teal: #0f4b4a;
+  --blush: light-dark(#fbe9df, #172423);
+  --flame: #c8401f;
+  --flamet: light-dark(#b8391a, #ff8f6e);
+  /* floor plan */
+  --honey: light-dark(#f6dcc0, #4a3a28);
+  --deck: light-dark(#e3b78d, #6b4d33);
+  --lawn: light-dark(#c3dca8, #2b462c);
+  --blank: light-dark(#fff, #162423);
+  --wall: light-dark(#163837, #e6ece9);
+  --path: light-dark(#efe4d8, #55524b);
+  --room-hover: light-dark(#ffc6b2, #7a3622);
+  /* intro feature list rules */
+  --rule: light-dark(#efcdbd, #2b3a39);
 }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-teal: var(--teal);
+  --color-blush: var(--blush);
+  --color-flame: var(--flame);
+  --color-flamet: var(--flamet);
+  --color-honey: var(--honey);
+  --color-deck: var(--deck);
+  --color-lawn: var(--lawn);
+  --color-blank: var(--blank);
+  --color-wall: var(--wall);
+  --color-rule: var(--rule);
+  --color-shade: #06201f; /* dark teal used for overlays and pills */
+
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+
+  --animate-kb: kb 18s ease-out both;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes kb {
+  from { transform: scale(1.1); }
+  to { transform: scale(1); }
+}
+
+/* ------------------------------------------------------------------
+   Base: the reference's reset, layered over Tailwind's preflight.
+   ------------------------------------------------------------------ */
+@layer base {
+  * { min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 12px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 var(--font-sans);
+    overflow-x: clip;
   }
+  h1, h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  h2 { font-size: clamp(42px, 5.6vw, 72px); }
+  h1 em, h2 em { font-style: italic; }
+  img, video { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--flame); outline-offset: 3px; }
+  input[type="range"] { accent-color: var(--flame); }
+  small { font-size: smaller; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Shared layout pieces from the reference (.in, .band, .lead). */
+@utility wrap {
+  max-width: 1260px;
+  margin-inline: auto;
+  padding-inline: max(18px, 4vw);
+}
+@utility band {
+  padding-block: clamp(60px, 9vw, 128px);
+}
+@utility lead {
+  font-size: clamp(18px, 1.6vw, 20px);
+  color: var(--soft);
+  max-width: 58ch;
+  margin-top: 16px;
+}
+@utility gutter-bleed {
+  margin-inline: calc(-1 * max(18px, 4vw));
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 26px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--flame);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+
+  /* ---------- Compare slider handle ---------- */
+  .cmp-handle::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    border-radius: 50%;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8401f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/26px no-repeat;
+    box-shadow: 0 6px 18px #0005;
+  }
+
+  /* ---------- Floor plan (selectors copied from the reference) ---------- */
+  .plan svg { display: block; width: 100%; border-radius: 20px; }
+  .walk .plan svg { max-height: calc(100svh - 40px); }
+  .r { cursor: pointer; outline: none; }
+  .r > rect, .r > path { fill: var(--blank); transition: fill 0.15s; }
+  .r.has > rect, .r.has > path { fill: var(--honey); }
+  .r.dk > rect { fill: var(--deck); }
+  .r.gd > rect { fill: var(--lawn); }
+  .r:hover > rect, .r:hover > path { fill: var(--room-hover); }
+  .r:focus-visible > rect, .r:focus-visible > path { stroke: var(--flame); stroke-width: 10; }
+  .r.on > rect, .r.on > path { fill: var(--flame); }
+  .r text { font-size: 25px; font-weight: 700; text-anchor: middle; fill: var(--ink); }
+  .r text + text { font-size: 21px; font-weight: 400; }
+  .r.on text { fill: #fff; }
+  .wl { fill: none; stroke: var(--wall); stroke-width: 9; stroke-linecap: square; }
+  .th { fill: none; stroke: var(--wall); stroke-width: 1.8; }
+  .wn { fill: var(--bg); stroke: var(--wall); stroke-width: 2; }
+  .gap { stroke: var(--honey); stroke-width: 11; fill: none; }
+  .art { pointer-events: none; }
+  .rt { fill: none; stroke: var(--wall); stroke-width: 5; stroke-dasharray: 2 13; stroke-linecap: round; }
+  .dot { fill: #fff; stroke: var(--flame); stroke-width: 10; r: 20px; }
+  .none svg { height: min(72%, 340px); aspect-ratio: 1.2; max-width: 80%; background: var(--bg); border-radius: 12px; }
+
+  @media (max-width: 640px) {
+    .walk .say p { display: none; }
+    .walk .plan svg { height: calc(100svh - 450px); min-height: 300px; }
+    .walk .plan .r text { display: none; }
+    .walk .dot { r: 32px; stroke-width: 14px; }
+  }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox { border: 0; padding: 0; background: none; max-width: 100vw; max-height: 100dvh; margin: auto; color: #fff; }
+  .lightbox::backdrop { background: #04161aee; }
+
+  /* ---------- Day scene: a fade used when the copy changes ---------- */
+  .fade { transition: opacity 0.35s; }
+  .fade.out { opacity: 0; }
+}
+
+/* Hide scrollbars on the photo reel and the day timeline. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
 }

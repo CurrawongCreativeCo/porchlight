@@ -12,6 +12,8 @@ export type Photo = {
   alt: string;
   /** true while the image is a still from the walkthrough video. Remove when replaced with a real photo. */
   still?: boolean;
+  /** "contain" shows the whole photo in the room viewer instead of cropping it (for portrait shots). */
+  fit?: "contain";
 };
 
 export type PlaceCategory = "school" | "go" | "shop" | "park";
@@ -49,6 +51,11 @@ const img = (name: string) => `/images/${name}.jpg`;
 
 export const property = {
   slug: "61-harte-street-chelmer",
+  meta: {
+    title: "61 Harte Street, Chelmer",
+    description: "A renovated Queenslander in Chelmer, Brisbane: tap through the rooms on the floor plan, play the walkthrough, explore the neighbourhood and spend a day at the house.",
+    locale: "en_AU",
+  },
   address: {
     street: "61 Harte Street",
     suburb: "Chelmer",
@@ -88,7 +95,7 @@ export const property = {
     { id: "dining", name: "Dining", text: "Built-in banquette seating under the windows, beside the stairs up to the kitchen.", walkthroughAt: 1.8, photos: [{ src: img("living-2"), alt: "Dining table and banquette, with the hall beyond" }, { src: img("living-1"), alt: "Dining area and the stairs to the kitchen" }] },
     { id: "kitchen", name: "Kitchen", size: "4.21 x 3.20 m", text: "Marble benchtops and an oversized island, with the walk-in pantry behind.", walkthroughAt: 2.4, photos: [{ src: img("kitchen-1"), alt: "Kitchen island with the back living room beyond", still: true }, { src: img("kitchen-2"), alt: "Kitchen from the top of the stairs", still: true }] },
     { id: "backliving", name: "Back living", size: "4.21 x 7.00 m", text: "Expansive glazing and polished concrete floors, looking into the treetops.", walkthroughAt: 2.7, photos: [{ src: img("back-living-1"), alt: "Back living room with sliding glass along one side", still: true }, { src: img("back-living-2"), alt: "Back living room looking to the louvre windows", still: true }, { src: img("back-living-3"), alt: "Louvre windows and the door to the outside stairs", still: true }] },
-    { id: "rear", name: "Back garden", text: "Fenced and tropically landscaped, with stairs up to the back living room.", walkthroughAt: 3.7, photos: [{ src: img("rear"), alt: "Back of the house from the lawn" }, { src: img("backyard"), alt: "Back lawn from the outside stairs", still: true }] },
+    { id: "rear", name: "Back garden", text: "Fenced and tropically landscaped, with stairs up to the back living room.", walkthroughAt: 3.7, photos: [{ src: img("rear"), alt: "Back of the house from the lawn", fit: "contain" }, { src: img("backyard"), alt: "Back lawn from the outside stairs", still: true }] },
     { id: "reardeck", name: "Back deck", size: "3.53 x 7.53 m", text: "Covered entertaining at garden level, with a long timber bench and room for a big table.", walkthroughAt: 4.5, photos: [{ src: img("back-deck-1"), alt: "Covered back deck with bench, lounge chairs and dining table" }, { src: img("back-deck-2"), alt: "Back deck looking out to the lawn", still: true }, { src: img("back-deck-3"), alt: "Back deck lounge and steps to the lawn", still: true }] },
     { id: "bed4", name: "Main bedroom", size: "3.44 x 4.00 m", text: "Two windows, timber floors and its own ensuite.", photos: [{ src: img("bedroom-main"), alt: "Main bedroom with two windows and timber floors" }] },
     // No photos yet: add files and list them here. Until then the plan crop (planBox) is shown.
@@ -223,7 +230,7 @@ export const property = {
 
   /* ---------- Enquire ---------- */
   enquire: {
-    title: ["Come and see it ", "in person"],
+    title: ["Come and see it ", "in person"], // second part italic
     lead: "Inspections are by appointment. Contact the agents for the price and to book a time.",
     details: [
       { label: "Address", value: "61 Harte Street, Chelmer QLD 4068" },
@@ -237,6 +244,87 @@ export const property = {
     ],
     office: "Office: 661 Sherwood Road, Sherwood, (07) 3379 3535.",
     listingUrl: "https://raywhitesherwood.com.au/properties/residential-for-sale/qld/chelmer-4068/house/3632693",
+    listingLabel: "View the full listing",
+  },
+
+  /* ---------- Interface copy ----------
+   * Headings, labels and messages used around the site. {name} placeholders are
+   * filled in at render time (see lib/text.ts).
+   */
+  ui: {
+    wordmark: "61 Harte St",
+    nav: {
+      label: "Sections",
+      links: [
+        { href: "#home", label: "The home" },
+        { href: "#tour", label: "Tour" },
+        { href: "#area", label: "Neighbourhood" },
+        { href: "#day", label: "A day here" },
+      ],
+      enquire: "Enquire",
+    },
+    hero: {
+      /** the italic line under the street address */
+      place: "{suburb}, {city}",
+      tour: "Tap through the rooms",
+      walkthrough: "Play the walkthrough",
+    },
+    intro: {
+      compareLabel: "Drag to compare the original home with the new extension",
+      compareHint: "Drag across the photo to move between old and new.",
+    },
+    tour: {
+      title: ["Tap a room ", "to step inside"], // second part italic
+      lead: "Every shaded room has photos. Switch to the walkthrough and the marker follows the route from the street to the back deck.",
+      tabPhotos: "Photos",
+      tabWalkthrough: "Walkthrough",
+      prevPhoto: "Previous photo",
+      nextPhoto: "Next photo",
+      enlarge: "Enlarge: {alt}",
+      counter: "{n} of {total}",
+      still: "Still from the walkthrough",
+      noPhotos: "Photos coming soon",
+      noPhotoLabel: "{room}, no photo yet",
+      planLabel: "Floor plan. Choose a room to see its photos.",
+      planNote: "Rooms without photos show where they sit in the house. Measurements are from the floor plan and are approximate.",
+      seeInWalkthrough: "See it in the walkthrough",
+      videoLabel: "Time-lapse walkthrough of the house",
+      loading: "Loading the walkthrough",
+      loadingProgress: "Loading the walkthrough, {mb} MB",
+      loadError: "The walkthrough could not load. Reload the page to try again.",
+      play: "Play",
+      pause: "Pause",
+      replay: "Replay",
+      seekLabel: "Position in the walkthrough",
+      speedLabel: "Playback speed",
+    },
+    area: {
+      mapLabel: "Street map of Chelmer and Graceville with the house, the river, the railway and nearby places",
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+      categoriesLabel: "Show places",
+      minutes: "{n} min",
+      walk: "{n} min walk",
+      bike: "{n} min by bike",
+      about: "about {how}",
+      city: "{label}, {distance}",
+    },
+    day: {
+      hint: "Scroll to move through the day",
+      timelineLabel: "Jump to a time of day",
+      am: "am",
+      pm: "pm",
+    },
+    gallery: {
+      title: "Gallery",
+      open: "Open photo: {alt}",
+    },
+    lightbox: {
+      label: "Photo viewer",
+      prev: "Previous photo",
+      next: "Next photo",
+      close: "Close",
+    },
   },
 };
 
