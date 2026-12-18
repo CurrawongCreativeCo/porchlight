@@ -37,7 +37,7 @@ async function open(width = 1366, height = 860) {
   await page.keyboard.press("Enter");
   check("plan room selects from the keyboard", (await heading()) === "Kitchen");
 
-  await page.locator('g.r[data-r="bed1"]').click();
+  await page.locator('g.r[data-r="bath"]').click();
   check("room without photos shows the plan crop", await page.getByText("Photos coming soon").isVisible());
 
   await page.locator('g.r[data-r="living"]').click();

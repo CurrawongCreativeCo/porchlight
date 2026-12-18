@@ -90,20 +90,21 @@ export const property = {
   rooms: [
     { id: "front", name: "Front garden", text: "Gabled weatherboard front, timber stairs to a covered deck, and a lawn beside the driveway.", walkthroughAt: 0.3, photos: [{ src: img("hero"), alt: "Front of the house from the driveway" }] },
     { id: "frontdeck", name: "Front deck", size: "4.4 x 2.0 m", text: "Covered, with room for a table for two. Bedroom 3 opens straight onto it.", walkthroughAt: 1, photos: [{ src: img("front-deck-1"), alt: "Front deck looking over the garden to the street" }, { src: img("front-deck-2"), alt: "View to the front deck from inside" }] },
-    { id: "hall", name: "Hall", text: "Polished timber floors and VJ walls run from the front door to the living area.", walkthroughAt: 1.3, photos: [{ src: img("hall"), alt: "Looking through the open front door down the hall", still: true }] },
+    { id: "hall", name: "Hall", text: "Polished timber floors and VJ walls run from the front door to the living area.", walkthroughAt: 1.3, photos: [{ src: img("hall"), alt: "Down the hall to the open front door", fit: "contain" }] },
     { id: "living", name: "Front living", size: "4.3 x 3.6 m", text: "Custom cabinetry along one wall, open to the dining area.", walkthroughAt: 1.667, photos: [{ src: img("living-1"), alt: "Front living looking towards the dining area and stairs" }, { src: img("living-2"), alt: "Front living and dining seen from the stairs" }, { src: img("living-3"), alt: "Front living from the hall", still: true }] },
     { id: "dining", name: "Dining", text: "Built-in banquette seating under the windows, beside the stairs up to the kitchen.", walkthroughAt: 1.8, photos: [{ src: img("living-2"), alt: "Dining table and banquette, with the hall beyond" }, { src: img("living-1"), alt: "Dining area and the stairs to the kitchen" }] },
     { id: "kitchen", name: "Kitchen", size: "4.21 x 3.20 m", text: "Marble benchtops and an oversized island, with the walk-in pantry behind.", walkthroughAt: 2.4, photos: [{ src: img("kitchen-1"), alt: "Kitchen island with the back living room beyond", still: true }, { src: img("kitchen-2"), alt: "Kitchen from the top of the stairs", still: true }] },
     { id: "backliving", name: "Back living", size: "4.21 x 7.00 m", text: "Expansive glazing and polished concrete floors, looking into the treetops.", walkthroughAt: 2.7, photos: [{ src: img("back-living-1"), alt: "Back living room with sliding glass along one side", still: true }, { src: img("back-living-2"), alt: "Back living room looking to the louvre windows", still: true }, { src: img("back-living-3"), alt: "Louvre windows and the door to the outside stairs", still: true }] },
     { id: "rear", name: "Back garden", text: "Fenced and tropically landscaped, with stairs up to the back living room.", walkthroughAt: 3.7, photos: [{ src: img("rear"), alt: "Back of the house from the lawn", fit: "contain" }, { src: img("backyard"), alt: "Back lawn from the outside stairs", still: true }] },
-    { id: "reardeck", name: "Back deck", size: "3.53 x 7.53 m", text: "Covered entertaining at garden level, with a long timber bench and room for a big table.", walkthroughAt: 4.5, photos: [{ src: img("back-deck-1"), alt: "Covered back deck with bench, lounge chairs and dining table" }, { src: img("back-deck-2"), alt: "Back deck looking out to the lawn", still: true }, { src: img("back-deck-3"), alt: "Back deck lounge and steps to the lawn", still: true }] },
+    { id: "reardeck", name: "Back deck", size: "3.53 x 7.53 m", text: "Covered entertaining at garden level, with a long timber bench and room for a big table.", walkthroughAt: 4.5, photos: [{ src: img("back-deck-1"), alt: "Covered back deck with bench, lounge chairs and dining table" }, { src: img("back-deck-2"), alt: "Back deck dining table looking out to the garden", fit: "contain" }, { src: img("back-deck-3"), alt: "Back deck lounge and steps to the lawn", still: true }] },
     { id: "bed4", name: "Main bedroom", size: "3.44 x 4.00 m", text: "Two windows, timber floors and its own ensuite.", photos: [{ src: img("bedroom-main"), alt: "Main bedroom with two windows and timber floors" }] },
+    // planBox is the plan crop shown if a room has no photos.
+    { id: "bed1", name: "Bedroom 1", size: "3.3 x 4.0 m", text: "At the front of the house, with windows on two sides.", photos: [{ src: img("bedroom-1"), alt: "Bedroom 1 with a green bedspread, a desk and windows on two sides" }], planBox: "240 1190 260 290" },
+    { id: "bed2", name: "Bedroom 2", size: "3.3 x 3.8 m", text: "Off the front living area.", photos: [{ src: img("bedroom-2"), alt: "Bedroom 2 set up as a kids' room, with a loft bed and slide" }], planBox: "240 950 260 265" },
+    { id: "bed3", name: "Bedroom 3", size: "3.1 x 3.9 m", text: "Opens straight onto the front deck.", photos: [{ src: img("bedroom-3"), alt: "Bedroom 3 with a colourful quilt and the door out to the front deck" }], planBox: "532 1085 256 270" },
     // No photos yet: add files and list them here. Until then the plan crop (planBox) is shown.
-    { id: "bed1", name: "Bedroom 1", size: "3.3 x 4.0 m", text: "At the front of the house, with windows on two sides.", photos: [], planBox: "240 1190 260 290" },
-    { id: "bed2", name: "Bedroom 2", size: "3.3 x 3.8 m", text: "Off the front living area.", photos: [], planBox: "240 950 260 265" },
-    { id: "bed3", name: "Bedroom 3", size: "3.1 x 3.9 m", text: "Opens straight onto the front deck.", photos: [], planBox: "532 1085 256 270" },
     { id: "bath", name: "Ensuite", text: "Freestanding clawfoot bath, double vanity and walk-in shower, off the main bedroom.", photos: [], planBox: "240 445 265 180" },
-    { id: "ensuite", name: "Bathroom", size: "3.3 x 1.4 m", text: "Shower, toilet and vanity, off the front living area.", photos: [], planBox: "240 855 265 120" },
+    { id: "ensuite", name: "Bathroom", size: "3.3 x 1.4 m", text: "Shower, toilet and vanity, off the front living area.", photos: [{ src: img("bathroom"), alt: "Bathroom with green-blue tiles, a walk-in shower, toilet and vanity", fit: "contain" }], planBox: "240 855 265 120" },
     { id: "pantry", name: "Walk-in pantry", text: "Shelving on two sides, directly behind the kitchen.", photos: [], planBox: "540 640 245 105" },
   ] satisfies Room[],
   defaultRoom: "living",
@@ -224,8 +225,8 @@ export const property = {
     { src: img("back-deck-1"), alt: "Covered back deck", span: "t" },
     { src: img("front-deck-1"), alt: "Front deck chairs and table", span: "" },
     { src: img("rear"), alt: "Rear of the house from the lawn", span: "t" },
+    { src: img("back-deck-2"), alt: "Back deck dining", span: "t" },
     { src: img("back-living-3"), alt: "Louvres and the door to the outside stairs", span: "" },
-    { src: img("back-deck-2"), alt: "Back deck dining", span: "w" },
   ],
 
   /* ---------- Enquire ---------- */

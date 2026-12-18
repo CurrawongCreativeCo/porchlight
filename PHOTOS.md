@@ -21,14 +21,14 @@ A site with a few dozen photos is comfortably inside Vercel's free image limits.
 | `living-1.jpg` | Front living towards the dining area and stairs | Front living, Dining, "Window seat" moment, gallery | Your photo |
 | `living-2.jpg` | Living and dining from the stairs | Front living, Dining, compare slider (left), gallery | Your photo |
 | `living-3.jpg` | Front living from the hall | Front living | **Video still, replace** |
-| `hall.jpg` | Down the hall from the front door | Hall, "Into the city" moment | **Video still, replace** |
+| `hall.jpg` | Down the hall to the open front door (portrait) | Hall, "Into the city" moment | Your photo |
 | `kitchen-1.jpg` | Kitchen island with the back living room beyond | Kitchen, "Dinner" moment, gallery | **Video still, replace** |
 | `kitchen-2.jpg` | Kitchen from the top of the stairs | Kitchen | **Video still, replace** |
 | `back-living-1.jpg` | Back living, sliding glass along one side | Back living | **Video still, replace** |
 | `back-living-2.jpg` | Back living towards the louvres | Back living, compare slider (right), gallery | **Video still, replace** |
 | `back-living-3.jpg` | Louvres and the door to the outside stairs | Back living, gallery | **Video still, replace** |
 | `back-deck-1.jpg` | Covered back deck, bench, lounge and table | Back deck, "Back deck" moment, gallery | Your photo |
-| `back-deck-2.jpg` | Back deck dining, looking to the lawn | Back deck, gallery | **Video still, replace** |
+| `back-deck-2.jpg` | Back deck dining, looking to the garden (portrait) | Back deck, gallery | Your photo |
 | `back-deck-3.jpg` | Back deck lounge and steps | Back deck | **Video still, replace** |
 | `rear.jpg` | Rear of the house from the lawn (portrait) | Back garden, "Weekend" moment, gallery | Your photo |
 | `backyard.jpg` | The lawn from the outside stairs | Back garden | **Video still, replace** |
@@ -38,14 +38,14 @@ A site with a few dozen photos is comfortably inside Vercel's free image limits.
 
 These rooms show "Photos coming soon" until you add them. Drop the files in, then list them in the room's `photos` array in `content/property.ts`, for example `photos: [{ src: "/images/bedroom-1.jpg", alt: "Bedroom 1 with windows on two sides" }]`.
 
-| File | Room id in property.ts |
-|---|---|
-| `bedroom-1.jpg` | `bed1` |
-| `bedroom-2.jpg` | `bed2` |
-| `bedroom-3.jpg` | `bed3` |
-| `ensuite.jpg` (clawfoot bath) | `bath` |
-| `bathroom.jpg` | `ensuite` |
-| `pantry.jpg` | `pantry` |
+| File | Room id in property.ts | Now |
+|---|---|---|
+| `bedroom-1.jpg` | `bed1` (green bedspread, windows on two sides) | Added |
+| `bedroom-2.jpg` | `bed2` (kids' room with the loft bed) | Added |
+| `bedroom-3.jpg` | `bed3` (opens to the front deck) | Added |
+| `ensuite.jpg` (clawfoot bath) | `bath` | **Missing** |
+| `bathroom.jpg` | `ensuite` | Added |
+| `pantry.jpg` | `pantry` | **Missing** |
 
 Several photos per room are fine: add them as `-1`, `-2` and so on, and list each one. When you replace a video still, delete `still: true` from its entry so the "Still from the walkthrough" label disappears. Two more to consider: a sunset shot of the back deck and an evening shot with the lights on would suit the day section.
 

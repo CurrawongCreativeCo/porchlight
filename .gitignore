@@ -45,3 +45,6 @@ next-env.d.ts
 
 # screenshots and reports from local checks
 /qa/out/
+
+# full-resolution originals of the site photos (too large for the repo)
+/originals/
