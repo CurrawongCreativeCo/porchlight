@@ -5,12 +5,14 @@
  */
 import type { KeyboardEvent, Ref } from "react";
 
-export type PlanRoom = { id: string; label: string; hasPhotos: boolean };
+export type PlanRoom = { id: string; hasPhotos: boolean };
 
 type Props = {
   rooms: Record<string, PlanRoom>;
   current: string;
   label: string;
+  /** described on rooms without photos */
+  noPhotoLabel: string;
   onPick: (id: string) => void;
   showRoute: boolean;
   route: string;
@@ -48,8 +50,11 @@ function Windows() {
   );
 }
 
-export function FloorPlan({ rooms, current, label, onPick, showRoute, route, dotRef }: Props) {
-  /** Props for a room group: keyboard-focusable button, honey when it has photos, flame when selected. */
+export function FloorPlan({ rooms, current, label, noPhotoLabel, onPick, showRoute, route, dotRef }: Props) {
+  /**
+   * Props for a room group: keyboard-focusable button, honey when it has photos,
+   * flame when selected. Its accessible name is its visible text (name and size).
+   */
   const room = (id: string, extra = "") => {
     const r = rooms[id];
     const on = id === current;
@@ -58,7 +63,7 @@ export function FloorPlan({ rooms, current, label, onPick, showRoute, route, dot
       className: ["r", extra, r?.hasPhotos ? "has" : "", on ? "on" : ""].filter(Boolean).join(" "),
       role: "button",
       tabIndex: 0,
-      "aria-label": r?.label ?? id,
+      "aria-describedby": r?.hasPhotos ? undefined : "plan-no-photo",
       "aria-current": on ? ("true" as const) : undefined,
       onClick: () => onPick(id),
       onKeyDown: (e: KeyboardEvent) => {
@@ -72,6 +77,7 @@ export function FloorPlan({ rooms, current, label, onPick, showRoute, route, dot
 
   return (
     <svg viewBox="222 -105 586 1790" role="group" aria-label={label}>
+      <desc id="plan-no-photo">{noPhotoLabel}</desc>
       <g id="art">
         <rect x="222" y="-105" width="586" height="1790" style={{ fill: "var(--lawn)" }} />
         <g {...room("rear", "gd")}><rect x="222" y="-105" width="586" height="128" /><text x="515" y="-30">Back garden</text></g>

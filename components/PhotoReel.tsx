@@ -78,7 +78,6 @@ export function PhotoReel({
                 src={p.src}
                 alt={p.alt}
                 fill
-                loading={n ? "lazy" : "eager"}
                 sizes="(max-width: 640px) 100vw, (max-width: 1260px) 64vw, 800px"
                 className={p.fit === "contain" ? "object-contain" : "object-cover"}
               />

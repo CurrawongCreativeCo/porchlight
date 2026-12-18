@@ -284,7 +284,7 @@ export const property = {
       counter: "{n} of {total}",
       still: "Still from the walkthrough",
       noPhotos: "Photos coming soon",
-      noPhotoLabel: "{room}, no photo yet",
+      noPhotoLabel: "No photo yet",
       planLabel: "Floor plan. Choose a room to see its photos.",
       planNote: "Rooms without photos show where they sit in the house. Measurements are from the floor plan and are approximate.",
       seeInWalkthrough: "See it in the walkthrough",

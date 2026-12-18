@@ -3,7 +3,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { property, type Room } from "@/content/property";
-import { fill } from "@/lib/text";
 import { PLAY_WALKTHROUGH } from "@/lib/events";
 import { FloorPlan, type PlanRoom } from "@/components/FloorPlan";
 import { PhotoReel } from "@/components/PhotoReel";
@@ -15,7 +14,7 @@ const ROOMS: Record<string, Room> = Object.fromEntries(property.rooms.map((r) =>
 const PLAN_ROOMS: Record<string, PlanRoom> = Object.fromEntries(
   property.rooms.map((r) => [
     r.id,
-    { id: r.id, hasPhotos: r.photos.length > 0, label: r.photos.length ? r.name : fill(ui.noPhotoLabel, { room: r.name }) },
+    { id: r.id, hasPhotos: r.photos.length > 0 },
   ]),
 );
 
@@ -149,6 +148,7 @@ export function Tour() {
               rooms={PLAN_ROOMS}
               current={cur}
               label={ui.planLabel}
+              noPhotoLabel={ui.noPhotoLabel}
               onPick={pick}
               showRoute={walk}
               route={ROUTE_D}

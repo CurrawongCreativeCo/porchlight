@@ -52,11 +52,11 @@ export function PlaceList({
             <b className="font-semibold">{p.name}</b>
             <em className="text-right font-semibold whitespace-nowrap not-italic">
               {formatDistance(p.distance)}
-              <span className="block text-[13px] font-normal text-[#bcd6d2]">
+              <span className="block text-[13px] font-normal text-[#c3dbd7]">
                 {fill(ui.about, { how: travelLabel(p.distance) })}
               </span>
             </em>
-            <small className="col-[2/4] text-[14px] text-[#bcd6d2]">{p.note}</small>
+            <small className="col-[2/4] text-[14px] text-[#c3dbd7]">{p.note}</small>
           </button>
         ))}
       </div>

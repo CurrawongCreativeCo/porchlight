@@ -13,6 +13,8 @@
   --teal: #0f4b4a;
   --blush: light-dark(#fbe9df, #172423);
   --flame: #c8401f;
+  /* Enquire band: one step darker than --flame so its light text passes WCAG AA (the reference band does not). */
+  --flame-deep: #b8391a;
   --flamet: light-dark(#b8391a, #ff8f6e);
   /* floor plan */
   --honey: light-dark(#f6dcc0, #4a3a28);
@@ -36,6 +38,7 @@
   --color-teal: var(--teal);
   --color-blush: var(--blush);
   --color-flame: var(--flame);
+  --color-flame-deep: var(--flame-deep);
   --color-flamet: var(--flamet);
   --color-honey: var(--honey);
   --color-deck: var(--deck);

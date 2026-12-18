@@ -8,7 +8,7 @@ const link =
 export function Enquire() {
   const [a, em] = enquire.title;
   return (
-    <footer id="enquire" className="band bg-flame text-white">
+    <footer id="enquire" className="band bg-flame-deep text-white">
       <div className="wrap grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[clamp(30px,5vw,80px)] max-[860px]:grid-cols-[minmax(0,1fr)]">
         <div>
           <h2>
@@ -19,7 +19,7 @@ export function Enquire() {
           <dl className="mt-8 grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-7 gap-y-[22px]">
             {enquire.details.map((d) => (
               <div key={d.label}>
-                <dt className="text-[15px] text-[#ffd5c6]">{d.label}</dt>
+                <dt className="text-[15px] text-[#ffe1d6]">{d.label}</dt>
                 <dd className="text-[20px] font-semibold">{d.value}</dd>
               </div>
             ))}
@@ -29,7 +29,7 @@ export function Enquire() {
           {enquire.agents.map((ag) => (
             <div key={ag.email} className="rounded-[22px] bg-[#ffffff1c] px-[26px] py-6">
               <h3 className="font-serif text-[32px] leading-[normal] font-normal">{ag.name}</h3>
-              <p className="text-[#ffe1d6]">{ag.role}</p>
+              <p>{ag.role}</p>
               <a className={link} href={`tel:${ag.tel}`}>
                 {ag.phone}
               </a>
