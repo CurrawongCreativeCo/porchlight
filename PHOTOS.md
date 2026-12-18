@@ -43,9 +43,10 @@ These rooms show "Photos coming soon" until you add them. Drop the files in, the
 | `bedroom-1.jpg` | `bed1` (green bedspread, windows on two sides) | Added |
 | `bedroom-2.jpg` | `bed2` (kids' room with the loft bed) | Added |
 | `bedroom-3.jpg` | `bed3` (opens to the front deck) | Added |
-| `ensuite.jpg` (clawfoot bath) | `bath` | **Missing** |
+| `ensuite.jpg` (clawfoot bath) | `bath` | Added |
+| `ensuite-2.jpg` (double vanity) | `bath` | Added |
 | `bathroom.jpg` | `ensuite` | Added |
-| `pantry.jpg` | `pantry` | **Missing** |
+| `pantry.jpg` | `pantry` | Added |
 
 Several photos per room are fine: add them as `-1`, `-2` and so on, and list each one. When you replace a video still, delete `still: true` from its entry so the "Still from the walkthrough" label disappears. Two more to consider: a sunset shot of the back deck and an evening shot with the lights on would suit the day section.
 

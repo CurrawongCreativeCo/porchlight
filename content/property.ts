@@ -103,9 +103,9 @@ export const property = {
     { id: "bed2", name: "Bedroom 2", size: "3.3 x 3.8 m", text: "Off the front living area.", photos: [{ src: img("bedroom-2"), alt: "Bedroom 2 set up as a kids' room, with a loft bed and slide" }], planBox: "240 950 260 265" },
     { id: "bed3", name: "Bedroom 3", size: "3.1 x 3.9 m", text: "Opens straight onto the front deck.", photos: [{ src: img("bedroom-3"), alt: "Bedroom 3 with a colourful quilt and the door out to the front deck" }], planBox: "532 1085 256 270" },
     // No photos yet: add files and list them here. Until then the plan crop (planBox) is shown.
-    { id: "bath", name: "Ensuite", text: "Freestanding clawfoot bath, double vanity and walk-in shower, off the main bedroom.", photos: [], planBox: "240 445 265 180" },
+    { id: "bath", name: "Ensuite", text: "Freestanding clawfoot bath, double vanity and walk-in shower, off the main bedroom.", photos: [{ src: img("ensuite"), alt: "Ensuite with a clawfoot bath and a walk-in shower", fit: "contain" }, { src: img("ensuite-2"), alt: "Ensuite double vanity beside the doorway", fit: "contain" }], planBox: "240 445 265 180" },
     { id: "ensuite", name: "Bathroom", size: "3.3 x 1.4 m", text: "Shower, toilet and vanity, off the front living area.", photos: [{ src: img("bathroom"), alt: "Bathroom with green-blue tiles, a walk-in shower, toilet and vanity", fit: "contain" }], planBox: "240 855 265 120" },
-    { id: "pantry", name: "Walk-in pantry", text: "Shelving on two sides, directly behind the kitchen.", photos: [], planBox: "540 640 245 105" },
+    { id: "pantry", name: "Walk-in pantry", text: "Shelving on two sides, directly behind the kitchen.", photos: [{ src: img("pantry"), alt: "Walk-in pantry with timber benches, open shelving and a coffee machine", fit: "contain" }], planBox: "540 640 245 105" },
   ] satisfies Room[],
   defaultRoom: "living",
 
