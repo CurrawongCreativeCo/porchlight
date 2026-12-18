@@ -33,10 +33,20 @@ const MOMENTS = [0, 3, 5, 7]; // day moments 1, 4, 6 and 8
 async function settle(page, scope) {
   await page.evaluate(async (sel) => {
     const root = sel ? document.querySelector(sel) : document;
-    const imgs = [...(root?.querySelectorAll("img") ?? [])].filter((i) => i.loading !== "lazy" || i.getBoundingClientRect().bottom > 0);
+    // Walk through the section so lazy images start loading, then wait for all of them.
+    if (sel && root && root.id !== "day") {
+      const r = root.getBoundingClientRect();
+      const top = r.top + scrollY;
+      document.documentElement.style.scrollBehavior = "auto";
+      for (let y = top; y < top + r.height; y += innerHeight / 2) {
+        scrollTo(0, y);
+        await new Promise((res) => setTimeout(res, 120));
+      }
+    }
+    const imgs = [...(root?.querySelectorAll("img") ?? [])];
     await Promise.race([
       Promise.all(imgs.map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; })))),
-      new Promise((r) => setTimeout(r, 4000)),
+      new Promise((r) => setTimeout(r, 6000)),
     ]);
     await document.fonts.ready;
   }, scope);
@@ -59,7 +69,19 @@ async function shoot(browser, base, width, scheme, dir, tag) {
     await el.scrollIntoViewIfNeeded();
     await page.waitForTimeout(300);
     await settle(page, sel);
+    // Chromium can skip painting images when capturing beyond the viewport, so for
+    // tall sections (none of which use viewport units) grow the window to fit.
+    const vp = page.viewportSize();
+    const box = await el.boundingBox();
+    const grow = name !== "hero" && box && box.height > vp.height;
+    if (grow) {
+      await page.setViewportSize({ width: vp.width, height: Math.ceil(box.height) });
+      await el.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(400);
+      await settle(page, sel);
+    }
     shots[name] = await el.screenshot({ animations: "disabled" });
+    if (grow) await page.setViewportSize(vp);
   }
   if (!only || only.includes("mapzoom")) {
     await page.locator("#area").scrollIntoViewIfNeeded();
