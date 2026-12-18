@@ -1,14 +1,16 @@
-import { property } from "@/content/property";
+import { LightboxProvider } from "@/components/Lightbox";
+import { Hero } from "@/components/Hero";
+import { Intro } from "@/components/Intro";
+import { Tour } from "@/components/Tour";
 
 export default function Home() {
   return (
-    <main className="wrap band">
-      <h2>
-        {property.intro.title[0]}
-        <em>{property.intro.title[1]}</em>
-        {property.intro.title[2]}
-      </h2>
-      <p className="lead">{property.intro.lead}</p>
-    </main>
+    <LightboxProvider>
+      <Hero />
+      <main>
+        <Intro />
+        <Tour />
+      </main>
+    </LightboxProvider>
   );
 }
